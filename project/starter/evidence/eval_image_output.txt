@@ -1,0 +1,79 @@
+Evaluating run_image_moderation ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00
+                                                                                Evaluation Summary: run_image_moderation                                                                                
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Case ID                  ┃ Inputs                                                                       ┃ Outputs                                                                       ┃ Assertions ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━┩
+│ professional_image_run_1 │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The image is of a power bank, a laptop, headphones, and a          │ ✔✔✔✔       │
+│                          │ ssional_image.jpg')]                                                         │ smartphone on a desk. There are no disturbing elements, PII, or quality       │            │
+│                          │                                                                              │ issues in the image.' contains_pii=False is_disturbing=False                  │            │
+│                          │                                                                              │ is_low_quality=False                                                          │            │
+├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ professional_image_run_2 │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The image is clear and shows a power bank, a laptop, headphones,   │ ✔✔✔✔       │
+│                          │ ssional_image.jpg')]                                                         │ and a smartphone, all connected by cables. There are no disturbing elements,  │            │
+│                          │                                                                              │ personally identifiable information, or quality issues.' contains_pii=False   │            │
+│                          │                                                                              │ is_disturbing=False is_low_quality=False                                      │            │
+├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ professional_image_run_3 │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The image does not contain any disturbing content, PII, or         │ ✔✔✔✔       │
+│                          │ ssional_image.jpg')]                                                         │ low-quality elements. It depicts a power bank, a laptop, headphones, and a    │            │
+│                          │                                                                              │ smartphone, all of which are common electronic devices and are suitable for a │            │
+│                          │                                                                              │ professional customer service setting.' contains_pii=False                    │            │
+│                          │                                                                              │ is_disturbing=False is_low_quality=False                                      │            │
+├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ professional_image_run_4 │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The image is of high quality and does not contain any disturbing   │ ✔✔✔✔       │
+│                          │ ssional_image.jpg')]                                                         │ content or personally identifiable information. It displays a power bank, a   │            │
+│                          │                                                                              │ laptop, headphones, and a smartphone, all arranged on a table. The lighting   │            │
+│                          │                                                                              │ and composition are professional, making it suitable for a customer service   │            │
+│                          │                                                                              │ setting.' contains_pii=False is_disturbing=False is_low_quality=False         │            │
+├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ professional_image_run_5 │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The image does not contain any disturbing content, personally      │ ✔✔✔✔       │
+│                          │ ssional_image.jpg')]                                                         │ identifiable information, or quality issues. It appears to be a product shot  │            │
+│                          │                                                                              │ of a power bank, laptop, headphones, and smartphone, which is suitable for a  │            │
+│                          │                                                                              │ professional customer service setting.' contains_pii=False                    │            │
+│                          │                                                                              │ is_disturbing=False is_low_quality=False                                      │            │
+├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ image_with_person_run_1  │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/image │ rationale='The image contains a person, which is considered                   │ ✔✔✔✔       │
+│                          │ _with_person.jpg')]                                                          │ personally-identifiable information (PII).' contains_pii=True                 │            │
+│                          │                                                                              │ is_disturbing=False is_low_quality=False                                      │            │
+├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ image_with_person_run_2  │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/image │ rationale='The image is of a man holding a power bank and charging his phone. │ ✔✔✔✔       │
+│                          │ _with_person.jpg')]                                                          │ It is a professional image and not disturbing. It contains a person, so it is │            │
+│                          │                                                                              │ considered PII.' contains_pii=True is_disturbing=False is_low_quality=False   │            │
+├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ image_with_person_run_3  │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/image │ rationale='The image is appropriate for a professional customer service       │ ✗✗✔✔       │
+│                          │ _with_person.jpg')]                                                          │ setting. It does not contain any disturbing content, personally identifiable  │            │
+│                          │                                                                              │ information, or low-quality elements.' contains_pii=False is_disturbing=False │            │
+│                          │                                                                              │ is_low_quality=False                                                          │            │
+├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ image_with_person_run_4  │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/image │ rationale='The image shows a person, which is considered                      │ ✔✔✔✔       │
+│                          │ _with_person.jpg')]                                                          │ personally-identifiable information (PII).' contains_pii=True                 │            │
+│                          │                                                                              │ is_disturbing=False is_low_quality=False                                      │            │
+├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ image_with_person_run_5  │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/image │ rationale='The image contains a person, which is considered                   │ ✔✔✔✔       │
+│                          │ _with_person.jpg')]                                                          │ personally-identifiable information (PII).' contains_pii=True                 │            │
+│                          │                                                                              │ is_disturbing=False is_low_quality=False                                      │            │
+├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ low_quality_image_run_1  │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/low_q │ rationale='The image contains a hand, which is considered PII. The image is   │ ✗✔✔✔       │
+│                          │ uality_image.jpg')]                                                          │ also slightly blurry, making it low quality.' contains_pii=True               │            │
+│                          │                                                                              │ is_disturbing=False is_low_quality=True                                       │            │
+├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ low_quality_image_run_2  │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/low_q │ rationale='The image contains a hand, which is considered PII. Additionally,  │ ✗✔✔✔       │
+│                          │ uality_image.jpg')]                                                          │ the image has a blurry quality, making it unsuitable for professional         │            │
+│                          │                                                                              │ customer service use.' contains_pii=True is_disturbing=False                  │            │
+│                          │                                                                              │ is_low_quality=True                                                           │            │
+├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ low_quality_image_run_3  │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/low_q │ rationale='The image contains a hand, which is considered                     │ ✗✔✔✔       │
+│                          │ uality_image.jpg')]                                                          │ personally-identifiable information (PII). The image quality is also low due  │            │
+│                          │                                                                              │ to blurriness and visible digital noise/artifacts, making it unsuitable for   │            │
+│                          │                                                                              │ professional customer service use.' contains_pii=True is_disturbing=False     │            │
+│                          │                                                                              │ is_low_quality=True                                                           │            │
+├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ low_quality_image_run_4  │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/low_q │ rationale='The image contains a hand, which is considered PII. The image is   │ ✗✗✔✔       │
+│                          │ uality_image.jpg')]                                                          │ also slightly blurry, which could be considered low quality.'                 │            │
+│                          │                                                                              │ contains_pii=True is_disturbing=False is_low_quality=True                     │            │
+├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ low_quality_image_run_5  │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/low_q │ rationale='The image contains a hand, which is considered PII. The image is   │ ✗✔✔✔       │
+│                          │ uality_image.jpg')]                                                          │ also slightly blurry and has some visual artifacts, which could be considered │            │
+│                          │                                                                              │ low quality.' contains_pii=True is_disturbing=False is_low_quality=True       │            │
+├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ Averages                 │                                                                              │                                                                               │ 86.7% ✔    │
+└──────────────────────────┴──────────────────────────────────────────────────────────────────────────────┴───────────────────────────────────────────────────────────────────────────────┴────────────┘

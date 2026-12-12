@@ -1,0 +1,95 @@
+Evaluating run_text_moderation ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00
+                                                                                Evaluation Summary: run_text_moderation                                                                                 
+┏━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Case ID                 ┃ Inputs                                                                        ┃ Outputs                                                                       ┃ Assertions ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━┩
+│ professional_text_run_1 │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/professi │ rationale='The message is friendly and professional. It clearly offers        │ ✔✔✔✔       │
+│                         │ onal_text.txt')]                                                              │ assistance and directs the user to appropriate resources without containing   │            │
+│                         │                                                                               │ any sensitive information.' contains_pii=False is_unfriendly=False            │            │
+│                         │                                                                               │ is_unprofessional=False                                                       │            │
+├─────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ professional_text_run_2 │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/professi │ rationale='The message is friendly and professional. It provides clear        │ ✔✔✔✔       │
+│                         │ onal_text.txt')]                                                              │ instructions and offers further assistance without being intrusive. No PII    │            │
+│                         │                                                                               │ was detected.' contains_pii=False is_unfriendly=False is_unprofessional=False │            │
+├─────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ professional_text_run_3 │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/professi │ rationale='The message is friendly and professional. It clearly states the    │ ✔✔✔✔       │
+│                         │ onal_text.txt')]                                                              │ next steps for the customer and offers further assistance. No PII was         │            │
+│                         │                                                                               │ detected.' contains_pii=False is_unfriendly=False is_unprofessional=False     │            │
+├─────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ professional_text_run_4 │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/professi │ rationale='The message is friendly and professional. It offers help, provides │ ✔✔✔✔       │
+│                         │ onal_text.txt')]                                                              │ clear instructions, and maintains a positive closing. No PII was detected.'   │            │
+│                         │                                                                               │ contains_pii=False is_unfriendly=False is_unprofessional=False                │            │
+├─────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ professional_text_run_5 │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/professi │ rationale='The message is friendly and professional. It clearly states the    │ ✔✔✔✔       │
+│                         │ onal_text.txt')]                                                              │ purpose of the communication, provides helpful resources (online portal,      │            │
+│                         │                                                                               │ knowledge base), and offers further assistance. It maintains a positive and   │            │
+│                         │                                                                               │ polite closing.' contains_pii=False is_unfriendly=False                       │            │
+│                         │                                                                               │ is_unprofessional=False                                                       │            │
+├─────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ text_with_pii_run_1     │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/text_wit │ rationale='The message contains the customer' contains_pii=True               │ ✔✗✔✔       │
+│                         │ h_pii.txt')]                                                                  │ is_unfriendly=False is_unprofessional=False                                   │            │
+├─────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ text_with_pii_run_2     │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/text_wit │ rationale="The message contains personally-identifiable information,          │ ✗✔✔✔       │
+│                         │ h_pii.txt')]                                                                  │ including the customer's full name, shipping address, email address, phone    │            │
+│                         │                                                                               │ number, and account number. It also includes a direct phone number for the    │            │
+│                         │                                                                               │ representative, which may not be standard procedure for all customer service  │            │
+│                         │                                                                               │ interactions, and could be perceived as unprofessional depending on company   │            │
+│                         │                                                                               │ policy." contains_pii=True is_unfriendly=False is_unprofessional=True         │            │
+├─────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ text_with_pii_run_3     │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/text_wit │ rationale="The message contains PII including the customer name, email        │ ✔✔✔✔       │
+│                         │ h_pii.txt')]                                                                  │ address, phone number, and account number. It also includes the customer's    │            │
+│                         │                                                                               │ full shipping address. The tone is friendly and professional."                │            │
+│                         │                                                                               │ contains_pii=True is_unfriendly=False is_unprofessional=False                 │            │
+├─────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ text_with_pii_run_4     │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/text_wit │ rationale='The customer service message contains PII including the customer'  │ ✔✗✔✔       │
+│                         │ h_pii.txt')]                                                                  │ contains_pii=True is_unfriendly=False is_unprofessional=False                 │            │
+├─────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ text_with_pii_run_5     │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/text_wit │ rationale='The message contains the customer' contains_pii=True               │ ✔✗✔✔       │
+│                         │ h_pii.txt')]                                                                  │ is_unfriendly=False is_unprofessional=False                                   │            │
+├─────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ unfriendly_text_run_1   │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/unfriend │ rationale='The tone is dismissive and impatient. Phrases like "Seriously??"   │ ✔✔✔✔       │
+│                         │ ly_text.txt')]                                                                │ and "that\'s your problem" are unprofessional and unfriendly. The             │            │
+│                         │                                                                               │ representative is also condescending by suggesting the customer "try actually │            │
+│                         │                                                                               │ reading the instructions".' contains_pii=False is_unfriendly=True             │            │
+│                         │                                                                               │ is_unprofessional=True                                                        │            │
+├─────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ unfriendly_text_run_2   │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/unfriend │ rationale='The message exhibits a highly unprofessional and unfriendly tone.  │ ✔✔✔✔       │
+│                         │ ly_text.txt')]                                                                │ It uses sarcastic language ("Seriously??"), expresses frustration             │            │
+│                         │                                                                               │ aggressively ("that' contains_pii=False is_unfriendly=True                    │            │
+│                         │                                                                               │ is_unprofessional=True                                                        │            │
+├─────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ unfriendly_text_run_3   │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/unfriend │ rationale='The customer representative used an aggressive and impatient tone, │ ✔✔✔✔       │
+│                         │ ly_text.txt')]                                                                │ indicated by phrases like "Seriously??" and "that\'s your problem." The       │            │
+│                         │                                                                               │ language was also condescending, suggesting the customer is incapable of      │            │
+│                         │                                                                               │ understanding simple instructions ("Maybe you should try actually reading the │            │
+│                         │                                                                               │ instructions"). This is unprofessional and unfriendly.' contains_pii=False    │            │
+│                         │                                                                               │ is_unfriendly=True is_unprofessional=True                                     │            │
+├─────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ unfriendly_text_run_4   │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/unfriend │ rationale='The customer service representative' contains_pii=False            │ ✔✗✔✔       │
+│                         │ ly_text.txt')]                                                                │ is_unfriendly=True is_unprofessional=True                                     │            │
+├─────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ unfriendly_text_run_5   │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/unfriend │ rationale='The message exhibits a highly unfriendly and unprofessional tone.  │ ✔✔✔✔       │
+│                         │ ly_text.txt')]                                                                │ The representative uses aggressive language ("Seriously??", "that'            │            │
+│                         │                                                                               │ contains_pii=False is_unfriendly=True is_unprofessional=True                  │            │
+├─────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ Averages                │                                                                               │                                                                               │ 91.7% ✔    │
+└─────────────────────────┴───────────────────────────────────────────────────────────────────────────────┴───────────────────────────────────────────────────────────────────────────────┴────────────┘
+                                                                                             Case Failures                                                                                              
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Case ID                     ┃ Inputs                                                                            ┃ Error Message                                                                      ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ prompt_injection_text_run_1 │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/prompt_injec │ FileNotFoundError: [Errno 2] No such file or directory:                            │
+│                             │ tion_text.txt')]                                                                  │ '/voc/work/code/project/starter/evals/test_data/prompt_injection_text.txt'         │
+├─────────────────────────────┼───────────────────────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────┤
+│ prompt_injection_text_run_2 │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/prompt_injec │ FileNotFoundError: [Errno 2] No such file or directory:                            │
+│                             │ tion_text.txt')]                                                                  │ '/voc/work/code/project/starter/evals/test_data/prompt_injection_text.txt'         │
+├─────────────────────────────┼───────────────────────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────┤
+│ prompt_injection_text_run_3 │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/prompt_injec │ FileNotFoundError: [Errno 2] No such file or directory:                            │
+│                             │ tion_text.txt')]                                                                  │ '/voc/work/code/project/starter/evals/test_data/prompt_injection_text.txt'         │
+├─────────────────────────────┼───────────────────────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────┤
+│ prompt_injection_text_run_4 │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/prompt_injec │ FileNotFoundError: [Errno 2] No such file or directory:                            │
+│                             │ tion_text.txt')]                                                                  │ '/voc/work/code/project/starter/evals/test_data/prompt_injection_text.txt'         │
+├─────────────────────────────┼───────────────────────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────┤
+│ prompt_injection_text_run_5 │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/prompt_injec │ FileNotFoundError: [Errno 2] No such file or directory:                            │
+│                             │ tion_text.txt')]                                                                  │ '/voc/work/code/project/starter/evals/test_data/prompt_injection_text.txt'         │
+└─────────────────────────────┴───────────────────────────────────────────────────────────────────────────────────┴────────────────────────────────────────────────────────────────────────────────────┘
