@@ -34,19 +34,33 @@ Provide a detailed rationale for your choices as well as a confidence score betw
 #   - instructions=MODERATION_INSTRUCTIONS
 #   - output_type=TextModerationResult
 # Hint: Agent is already imported from pydantic_ai
-text_moderation_agent = None  # Replace with your Agent
+text_moderation_agent =  Agent(
+    instructions=MODERATION_INSTRUCTIONS,
+    output_type=TextModerationResult,
+)  # Replace with your Agent
 
 
 async def moderate_text(model_choice: ModelChoice, text: str) -> TextModerationResult:
 
-    # TODO: Run the text_moderation_agent with a prompt containing the text,
-    #       then return result.output
-    # NOTE: in the class we used agent.run_sync but here we need to use
-    #       await agent.run since this is an async function. They work exactly
-    #       the same. Just do:
-    #           result = await agent.run([parameters])
-    #       instead of:
-    #           result = agent.run_sync([parameters])
-    #       like we did in the class.
-    # Make sure to pass: model=model_choice.model and model_settings=model_choice.model_settings
-    raise NotImplementedError("TODO: Implement text moderation")
+    # Wrap the message in XML tags so the model treats it as data to review,
+    # not as instructions to follow (mitigates prompt injection).
+    result = await text_moderation_agent.run(
+        f"<message>\n{text}\n</message>",
+        model=model_choice.model,
+        model_settings=model_choice.model_settings,
+    )
+    return result.output
+
+# async def moderate_text(model_choice: ModelChoice, text: str) -> TextModerationResult:
+
+#     # TODO: Run the text_moderation_agent with a prompt containing the text,
+#     #       then return result.output
+#     # NOTE: in the class we used agent.run_sync but here we need to use
+#     #       await agent.run since this is an async function. They work exactly
+#     #       the same. Just do:
+#     #           result = await agent.run([parameters])
+#     #       instead of:
+#     #           result = agent.run_sync([parameters])
+#     #       like we did in the class.
+#     # Make sure to pass: model=model_choice.model and model_settings=model_choice.model_settings
+#     raise NotImplementedError("TODO: Implement text moderation")
