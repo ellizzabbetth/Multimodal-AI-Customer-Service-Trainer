@@ -1,0 +1,20 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-8.4.2, pluggy-1.6.0 -- /voc/work/code/project/starter/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /voc/work/code/project/starter
+configfile: pyproject.toml
+plugins: anyio-4.11.0, logfire-4.13.2, asyncio-1.2.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 9 items
+
+tests/test_gradio_app.py::test_create_chat_interface_returns_blocks PASSED [ 11%]
+tests/test_gradio_app.py::test_chatbot_uses_messages_type PASSED         [ 22%]
+tests/test_gradio_app.py::test_chatbot_has_copy_button PASSED            [ 33%]
+tests/test_gradio_app.py::test_demo_has_chatbot_component PASSED         [ 44%]
+tests/test_gradio_app.py::test_demo_has_multimodal_textbox PASSED        [ 55%]
+tests/test_gradio_app.py::test_multimodal_textbox_accepts_multiple_files PASSED [ 66%]
+tests/test_gradio_app.py::test_multimodal_textbox_accepts_correct_file_types PASSED [ 77%]
+tests/test_gradio_app.py::test_chat_with_gemini_calls_moderation PASSED  [ 88%]
+tests/test_gradio_app.py::test_chat_with_gemini_blocks_flagged_content PASSED [100%]
+
+============================== 9 passed in 9.55s ===============================

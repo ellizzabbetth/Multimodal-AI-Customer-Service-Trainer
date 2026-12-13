@@ -194,6 +194,17 @@ def check_content_safety(*, text: str | None = None, media: str | None = None) -
     # Content is safe - return True with feedback
     return True, feedback, mime_type
 
+def record_feedback(feedback: str, is_safe: bool, mime_type: str) -> None:
+    """Emit a dedicated span for the moderation feedback shown to the user."""
+    with tracer.start_as_current_span("moderation_feedback") as span:
+        span.set_attributes(
+            {
+                "feedback.text": feedback,
+                "feedback.is_safe": is_safe,
+                "feedback.content_type": mime_type.split("/")[0] if mime_type else "unknown",
+            }
+        )
+
 
 class ChatSessionWithTracing:
     """
@@ -252,7 +263,7 @@ class ChatSessionWithTracing:
 
             # Initialize safety message to empty string, will be set if content is flagged
             safety_message = ""
-
+            mime_type = ""
             # Process each part of the message
             for key, value in message.items():
 
@@ -270,7 +281,7 @@ class ChatSessionWithTracing:
 
                         # Record the moderation feedback on the chat_turn span
                         span.set_attribute("feedback", feedback)
-
+                        record_feedback(feedback, is_safe=False, mime_type=mime_type)
                         return response, past_messages, feedback
 
                     # Content safe - add to prompt
@@ -296,7 +307,7 @@ class ChatSessionWithTracing:
 
                                 # Record the moderation feedback on the chat_turn span
                                 span.set_attribute("feedback", feedback)
-
+                                record_feedback(feedback, is_safe=False, mime_type=mime_type)
                                 return response, past_messages, feedback
 
                             # Content safe - read file and add to prompt
@@ -324,6 +335,8 @@ class ChatSessionWithTracing:
                     )
 
                 logger.info(f"Response generated ({len(result.all_messages())} messages in history)")
+                if safety_message:
+                    record_feedback(safety_message, is_safe=True, mime_type=mime_type)
                 return result.output, result.all_messages(), safety_message
 
             except Exception as e:

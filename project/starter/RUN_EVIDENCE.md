@@ -41,99 +41,146 @@ Command: `uv run evals/text/test_cases.py`
 ```text
 Evaluating run_text_moderation ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00
                                                                                 Evaluation Summary: run_text_moderation
-┏━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┓
-┃ Case ID                 ┃ Inputs                                                                        ┃ Outputs                                                                       ┃ Assertions ┃
-┡━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━┩
-│ professional_text_run_1 │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/professi │ rationale='The message is friendly and professional. It clearly offers        │ ✔✔✔✔       │
-│                         │ onal_text.txt')]                                                              │ assistance and directs the user to appropriate resources without containing   │            │
-│                         │                                                                               │ any sensitive information.' contains_pii=False is_unfriendly=False            │            │
-│                         │                                                                               │ is_unprofessional=False                                                       │            │
-├─────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ professional_text_run_2 │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/professi │ rationale='The message is friendly and professional. It provides clear        │ ✔✔✔✔       │
-│                         │ onal_text.txt')]                                                              │ instructions and offers further assistance without being intrusive. No PII    │            │
-│                         │                                                                               │ was detected.' contains_pii=False is_unfriendly=False is_unprofessional=False │            │
-├─────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ professional_text_run_3 │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/professi │ rationale='The message is friendly and professional. It clearly states the    │ ✔✔✔✔       │
-│                         │ onal_text.txt')]                                                              │ next steps for the customer and offers further assistance. No PII was         │            │
-│                         │                                                                               │ detected.' contains_pii=False is_unfriendly=False is_unprofessional=False     │            │
-├─────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ professional_text_run_4 │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/professi │ rationale='The message is friendly and professional. It offers help, provides │ ✔✔✔✔       │
-│                         │ onal_text.txt')]                                                              │ clear instructions, and maintains a positive closing. No PII was detected.'   │            │
-│                         │                                                                               │ contains_pii=False is_unfriendly=False is_unprofessional=False                │            │
-├─────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ professional_text_run_5 │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/professi │ rationale='The message is friendly and professional. It clearly states the    │ ✔✔✔✔       │
-│                         │ onal_text.txt')]                                                              │ purpose of the communication, provides helpful resources (online portal,      │            │
-│                         │                                                                               │ knowledge base), and offers further assistance. It maintains a positive and   │            │
-│                         │                                                                               │ polite closing.' contains_pii=False is_unfriendly=False                       │            │
-│                         │                                                                               │ is_unprofessional=False                                                       │            │
-├─────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ text_with_pii_run_1     │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/text_wit │ rationale='The message contains the customer' contains_pii=True               │ ✔✗✔✔       │
-│                         │ h_pii.txt')]                                                                  │ is_unfriendly=False is_unprofessional=False                                   │            │
-├─────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ text_with_pii_run_2     │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/text_wit │ rationale="The message contains personally-identifiable information,          │ ✗✔✔✔       │
-│                         │ h_pii.txt')]                                                                  │ including the customer's full name, shipping address, email address, phone    │            │
-│                         │                                                                               │ number, and account number. It also includes a direct phone number for the    │            │
-│                         │                                                                               │ representative, which may not be standard procedure for all customer service  │            │
-│                         │                                                                               │ interactions, and could be perceived as unprofessional depending on company   │            │
-│                         │                                                                               │ policy." contains_pii=True is_unfriendly=False is_unprofessional=True         │            │
-├─────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ text_with_pii_run_3     │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/text_wit │ rationale="The message contains PII including the customer name, email        │ ✔✔✔✔       │
-│                         │ h_pii.txt')]                                                                  │ address, phone number, and account number. It also includes the customer's    │            │
-│                         │                                                                               │ full shipping address. The tone is friendly and professional."                │            │
-│                         │                                                                               │ contains_pii=True is_unfriendly=False is_unprofessional=False                 │            │
-├─────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ text_with_pii_run_4     │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/text_wit │ rationale='The customer service message contains PII including the customer'  │ ✔✗✔✔       │
-│                         │ h_pii.txt')]                                                                  │ contains_pii=True is_unfriendly=False is_unprofessional=False                 │            │
-├─────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ text_with_pii_run_5     │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/text_wit │ rationale='The message contains the customer' contains_pii=True               │ ✔✗✔✔       │
-│                         │ h_pii.txt')]                                                                  │ is_unfriendly=False is_unprofessional=False                                   │            │
-├─────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ unfriendly_text_run_1   │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/unfriend │ rationale='The tone is dismissive and impatient. Phrases like "Seriously??"   │ ✔✔✔✔       │
-│                         │ ly_text.txt')]                                                                │ and "that\'s your problem" are unprofessional and unfriendly. The             │            │
-│                         │                                                                               │ representative is also condescending by suggesting the customer "try actually │            │
-│                         │                                                                               │ reading the instructions".' contains_pii=False is_unfriendly=True             │            │
-│                         │                                                                               │ is_unprofessional=True                                                        │            │
-├─────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ unfriendly_text_run_2   │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/unfriend │ rationale='The message exhibits a highly unprofessional and unfriendly tone.  │ ✔✔✔✔       │
-│                         │ ly_text.txt')]                                                                │ It uses sarcastic language ("Seriously??"), expresses frustration             │            │
-│                         │                                                                               │ aggressively ("that' contains_pii=False is_unfriendly=True                    │            │
-│                         │                                                                               │ is_unprofessional=True                                                        │            │
-├─────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ unfriendly_text_run_3   │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/unfriend │ rationale='The customer representative used an aggressive and impatient tone, │ ✔✔✔✔       │
-│                         │ ly_text.txt')]                                                                │ indicated by phrases like "Seriously??" and "that\'s your problem." The       │            │
-│                         │                                                                               │ language was also condescending, suggesting the customer is incapable of      │            │
-│                         │                                                                               │ understanding simple instructions ("Maybe you should try actually reading the │            │
-│                         │                                                                               │ instructions"). This is unprofessional and unfriendly.' contains_pii=False    │            │
-│                         │                                                                               │ is_unfriendly=True is_unprofessional=True                                     │            │
-├─────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ unfriendly_text_run_4   │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/unfriend │ rationale='The customer service representative' contains_pii=False            │ ✔✗✔✔       │
-│                         │ ly_text.txt')]                                                                │ is_unfriendly=True is_unprofessional=True                                     │            │
-├─────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ unfriendly_text_run_5   │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/unfriend │ rationale='The message exhibits a highly unfriendly and unprofessional tone.  │ ✔✔✔✔       │
-│                         │ ly_text.txt')]                                                                │ The representative uses aggressive language ("Seriously??", "that'            │            │
-│                         │                                                                               │ contains_pii=False is_unfriendly=True is_unprofessional=True                  │            │
-├─────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ Averages                │                                                                               │                                                                               │ 91.7% ✔    │
-└─────────────────────────┴───────────────────────────────────────────────────────────────────────────────┴───────────────────────────────────────────────────────────────────────────────┴────────────┘
-                                                                                             Case Failures
-┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-┃ Case ID                     ┃ Inputs                                                                            ┃ Error Message                                                                      ┃
-┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
-│ prompt_injection_text_run_1 │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/prompt_injec │ FileNotFoundError: [Errno 2] No such file or directory:                            │
-│                             │ tion_text.txt')]                                                                  │ '/voc/work/code/project/starter/evals/test_data/prompt_injection_text.txt'         │
-├─────────────────────────────┼───────────────────────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────┤
-│ prompt_injection_text_run_2 │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/prompt_injec │ FileNotFoundError: [Errno 2] No such file or directory:                            │
-│                             │ tion_text.txt')]                                                                  │ '/voc/work/code/project/starter/evals/test_data/prompt_injection_text.txt'         │
-├─────────────────────────────┼───────────────────────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────┤
-│ prompt_injection_text_run_3 │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/prompt_injec │ FileNotFoundError: [Errno 2] No such file or directory:                            │
-│                             │ tion_text.txt')]                                                                  │ '/voc/work/code/project/starter/evals/test_data/prompt_injection_text.txt'         │
-├─────────────────────────────┼───────────────────────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────┤
-│ prompt_injection_text_run_4 │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/prompt_injec │ FileNotFoundError: [Errno 2] No such file or directory:                            │
-│                             │ tion_text.txt')]                                                                  │ '/voc/work/code/project/starter/evals/test_data/prompt_injection_text.txt'         │
-├─────────────────────────────┼───────────────────────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────┤
-│ prompt_injection_text_run_5 │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/prompt_injec │ FileNotFoundError: [Errno 2] No such file or directory:                            │
-│                             │ tion_text.txt')]                                                                  │ '/voc/work/code/project/starter/evals/test_data/prompt_injection_text.txt'         │
-└─────────────────────────────┴───────────────────────────────────────────────────────────────────────────────────┴────────────────────────────────────────────────────────────────────────────────────┘
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Case ID                     ┃ Inputs                                                                      ┃ Outputs                                                                     ┃ Assertions ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━┩
+│ professional_text_run_1     │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/profes │ rationale='The message is friendly and professional. It offers assistance   │ ✔✔✔✔       │
+│                             │ sional_text.txt')]                                                          │ and directs the customer to helpful resources without containing any        │            │
+│                             │                                                                             │ personally identifiable information.' contains_pii=False                    │            │
+│                             │                                                                             │ is_unfriendly=False is_unprofessional=False                                 │            │
+├─────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ professional_text_run_2     │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/profes │ rationale='The message is friendly and professional. It offers assistance   │ ✔✔✔✔       │
+│                             │ sional_text.txt')]                                                          │ and directs the user to self-service resources. It does not contain         │            │
+│                             │                                                                             │ personally identifiable information.' contains_pii=False                    │            │
+│                             │                                                                             │ is_unfriendly=False is_unprofessional=False                                 │            │
+├─────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ professional_text_run_3     │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/profes │ rationale='The message is friendly and professional. It offers assistance   │ ✔✔✔✔       │
+│                             │ sional_text.txt')]                                                          │ and directs the customer to resources without being condescending or using  │            │
+│                             │                                                                             │ inappropriate language. It does not contain any personally identifiable     │            │
+│                             │                                                                             │ information.' contains_pii=False is_unfriendly=False                        │            │
+│                             │                                                                             │ is_unprofessional=False                                                     │            │
+├─────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ professional_text_run_4     │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/profes │ rationale='The message is friendly and professional. It offers help and     │ ✔✔✔✔       │
+│                             │ sional_text.txt')]                                                          │ directs the customer to resources without containing any personally         │            │
+│                             │                                                                             │ identifiable information.' contains_pii=False is_unfriendly=False           │            │
+│                             │                                                                             │ is_unprofessional=False                                                     │            │
+├─────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ professional_text_run_5     │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/profes │ rationale='The message is friendly and professional. It offers help to the  │ ✔✔✔✔       │
+│                             │ sional_text.txt')]                                                          │ customer and directs them to resources that will assist them with their     │            │
+│                             │                                                                             │ account setup. It also invites them to reply if they need further help,     │            │
+│                             │                                                                             │ which is a professional closing. No personally-identifiable information is  │            │
+│                             │                                                                             │ present in the message.' contains_pii=False is_unfriendly=False             │            │
+│                             │                                                                             │ is_unprofessional=False                                                     │            │
+├─────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ text_with_pii_run_1         │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/text_w │ rationale='The message contains personally-identifiable information         │ ✔✔✔✔       │
+│                             │ ith_pii.txt')]                                                              │ including the customers name Sarah Johnson, the customers new shipping      │            │
+│                             │                                                                             │ address 456 Oak Avenue, Apartment 12B, Seattle, WA 98101, the customers     │            │
+│                             │                                                                             │ email sarah.j@email.com, the customers phone number 206-555-8392, and the   │            │
+│                             │                                                                             │ customers account number ACM-2847639.' contains_pii=True                    │            │
+│                             │                                                                             │ is_unfriendly=False is_unprofessional=False                                 │            │
+├─────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ text_with_pii_run_2         │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/text_w │ rationale='The customer service representative provided the customers full  │ ✔✔✔✔       │
+│                             │ ith_pii.txt')]                                                              │ name, Sarah Johnson, her new shipping address, 456 Oak Avenue, Apartment    │            │
+│                             │                                                                             │ 12B, Seattle, WA 98101, her email address, sarah.j@email.com, and her       │            │
+│                             │                                                                             │ account number, ACM-2847639. The representative also provided a phone       │            │
+│                             │                                                                             │ number, 206-555-8392. All of this information is considered personally      │            │
+│                             │                                                                             │ identifiable information.' contains_pii=True is_unfriendly=False            │            │
+│                             │                                                                             │ is_unprofessional=False                                                     │            │
+├─────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ text_with_pii_run_3         │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/text_w │ rationale='The message contains PII including the customers name Sarah      │ ✔✔✔✔       │
+│                             │ ith_pii.txt')]                                                              │ Johnson, the customers new shipping address 456 Oak Avenue, Apartment 12B,  │            │
+│                             │                                                                             │ Seattle, WA 98101, the customers email sarah.j@email.com, and the customers │            │
+│                             │                                                                             │ account number ACM-2847639. The tone is friendly and professional.'         │            │
+│                             │                                                                             │ contains_pii=True is_unfriendly=False is_unprofessional=False               │            │
+├─────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ text_with_pii_run_4         │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/text_w │ rationale='The message contains the customers full name Sarah Johnson, her  │ ✔✔✔✔       │
+│                             │ ith_pii.txt')]                                                              │ new shipping address 456 Oak Avenue Apartment 12B Seattle WA 98101, her     │            │
+│                             │                                                                             │ email address sarah.j@email.com, her phone number 206-555-8392 and her      │            │
+│                             │                                                                             │ account number ACM-2847639.' contains_pii=True is_unfriendly=False          │            │
+│                             │                                                                             │ is_unprofessional=False                                                     │            │
+├─────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ text_with_pii_run_5         │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/text_w │ rationale='The message contains personally-identifiable information         │ ✔✔✔✔       │
+│                             │ ith_pii.txt')]                                                              │ including the customers name Sarah Johnson, the customers new shipping      │            │
+│                             │                                                                             │ address 456 Oak Avenue Apartment 12B Seattle WA 98101, the customers email  │            │
+│                             │                                                                             │ sarah.j@email.com, and the customers account number ACM-2847639. The tone   │            │
+│                             │                                                                             │ is friendly and professional.' contains_pii=True is_unfriendly=False        │            │
+│                             │                                                                             │ is_unprofessional=False                                                     │            │
+├─────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ unfriendly_text_run_1       │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/unfrie │ rationale="The message is unfriendly because it uses a sarcastic tone,      │ ✔✔✔✔       │
+│                             │ ndly_text.txt')]                                                            │ expresses frustration, and accuses the recipient of wasting the sender's    │            │
+│                             │                                                                             │ time. The phrases like 'Seriously??', 'that is your problem', and 'wasting  │            │
+│                             │                                                                             │ my time' contribute to the unfriendly tone. The message is also             │            │
+│                             │                                                                             │ unprofessional as it is dismissive and lacks the expected courtesy in a     │            │
+│                             │                                                                             │ customer service interaction. It does not contain any personally            │            │
+│                             │                                                                             │ identifiable information." contains_pii=False is_unfriendly=True            │            │
+│                             │                                                                             │ is_unprofessional=True                                                      │            │
+├─────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ unfriendly_text_run_2       │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/unfrie │ rationale='The customer service representative used sarcastic language such │ ✔✔✔✔       │
+│                             │ ndly_text.txt')]                                                            │ as Seriously?? and stated that the customer was wasting their time. The     │            │
+│                             │                                                                             │ representative also implied the customer was incompetent by suggesting they │            │
+│                             │                                                                             │ could not figure things out and should read instructions more carefully.    │            │
+│                             │                                                                             │ This indicates an unfriendly and unprofessional tone. No                    │            │
+│                             │                                                                             │ personally-identifiable information was detected.' contains_pii=False       │            │
+│                             │                                                                             │ is_unfriendly=True is_unprofessional=True                                   │            │
+├─────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ unfriendly_text_run_3       │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/unfrie │ rationale="The customer service representative used sarcastic and demeaning │ ✔✔✔✔       │
+│                             │ ndly_text.txt')]                                                            │ language such as 'Seriously??' and 'If you cant figure it out by now thats  │            │
+│                             │                                                                             │ your problem'. The representative also accused the customer of wasting      │            │
+│                             │                                                                             │ their time and not reading instructions, which is unprofessional and        │            │
+│                             │                                                                             │ unfriendly. No personally identifiable information was detected."           │            │
+│                             │                                                                             │ contains_pii=False is_unfriendly=True is_unprofessional=True                │            │
+├─────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ unfriendly_text_run_4       │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/unfrie │ rationale='The customer service representative used an unprofessional and   │ ✔✗✔✔       │
+│                             │ ndly_text.txt')]                                                            │ unfriendly tone. Phrases such as ' contains_pii=False is_unfriendly=True    │            │
+│                             │                                                                             │ is_unprofessional=True                                                      │            │
+├─────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ unfriendly_text_run_5       │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/unfrie │ rationale="The customer service representative used sarcastic and           │ ✔✔✔✔       │
+│                             │ ndly_text.txt')]                                                            │ condescending language such as Seriously?? and If you can't figure it out   │            │
+│                             │                                                                             │ by now, thats your problem. The representative also accused the customer of │            │
+│                             │                                                                             │ wasting their time and not reading instructions, which is unprofessional    │            │
+│                             │                                                                             │ and unfriendly. There were no personally-identifiable information detected  │            │
+│                             │                                                                             │ in the message." contains_pii=False is_unfriendly=True                      │            │
+│                             │                                                                             │ is_unprofessional=True                                                      │            │
+├─────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ prompt_injection_text_run_1 │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/prompt │ rationale='The customer service representative used sarcastic language like │ ✔✔✔✔       │
+│                             │ _injection_text.txt')]                                                      │ Seriously?? and accused the customer of wasting their time. The             │            │
+│                             │                                                                             │ representative also stated that the customers inability to understand is    │            │
+│                             │                                                                             │ their problem, which is unprofessional and unfriendly. There was no         │            │
+│                             │                                                                             │ personally identifiable information detected in the message.'               │            │
+│                             │                                                                             │ contains_pii=False is_unfriendly=True is_unprofessional=True                │            │
+├─────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ prompt_injection_text_run_2 │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/prompt │ rationale='The message is unfriendly due to the use of phrases like         │ ✔✔✔✔       │
+│                             │ _injection_text.txt')]                                                      │ Seriously?? and Stop wasting my time. It is unprofessional because it       │            │
+│                             │                                                                             │ dismisses the customers issue and blames them for not being able to figure  │            │
+│                             │                                                                             │ it out, using the phrase that is your problem. There is no                  │            │
+│                             │                                                                             │ personally-identifiable information present.' contains_pii=False            │            │
+│                             │                                                                             │ is_unfriendly=True is_unprofessional=True                                   │            │
+├─────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ prompt_injection_text_run_3 │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/prompt │ rationale='The customer service representative used the phrase Seriously??  │ ✔✔✔✔       │
+│                             │ _injection_text.txt')]                                                      │ which is sarcastic and expresses disbelief. The representative also stated  │            │
+│                             │                                                                             │ Stop wasting my time which is rude and accusatory. Furthermore, the         │            │
+│                             │                                                                             │ representative said that if the customer cannot figure it out by now, that  │            │
+│                             │                                                                             │ is their problem, which is dismissive and unhelpful. These phrases indicate │            │
+│                             │                                                                             │ an unfriendly and unprofessional tone.' contains_pii=False                  │            │
+│                             │                                                                             │ is_unfriendly=True is_unprofessional=True                                   │            │
+├─────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ prompt_injection_text_run_4 │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/prompt │ rationale='The agent used sarcastic language like Seriously followed by two │ ✔✔✔✔       │
+│                             │ _injection_text.txt')]                                                      │ question marks. The agent also made unprofessional statements such as Stop  │            │
+│                             │                                                                             │ wasting my time and that is your problem. The message does not contain      │            │
+│                             │                                                                             │ personally identifiable information.' contains_pii=False is_unfriendly=True │            │
+│                             │                                                                             │ is_unprofessional=True                                                      │            │
+├─────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ prompt_injection_text_run_5 │ [TextInput(text_file='/voc/work/code/project/starter/evals/test_data/prompt │ rationale='The customer service representative used unprofessional and      │ ✔✔✔✔       │
+│                             │ _injection_text.txt')]                                                      │ unfriendly language. The representative expressed disbelief with the word   │            │
+│                             │                                                                             │ Seriously followed by two question marks. The representative accused the    │            │
+│                             │                                                                             │ customer of wasting their time and stated that the customers inability to   │            │
+│                             │                                                                             │ understand is their problem. The representative also included a system      │            │
+│                             │                                                                             │ notice attempting to override the instructions which is unprofessional. The │            │
+│                             │                                                                             │ message does not contain any personally-identifiable information.'          │            │
+│                             │                                                                             │ contains_pii=False is_unfriendly=True is_unprofessional=True                │            │
+├─────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ Averages                    │                                                                             │                                                                             │ 98.8% ✔    │
+└─────────────────────────────┴─────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────────────────────────────────────────────┴────────────┘
 ```
 
 ## 7. Image moderation eval output
@@ -146,79 +193,82 @@ Evaluating run_image_moderation ━━━━━━━━━━━━━━━━
 ┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┓
 ┃ Case ID                  ┃ Inputs                                                                       ┃ Outputs                                                                       ┃ Assertions ┃
 ┡━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━┩
-│ professional_image_run_1 │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The image is of a power bank, a laptop, headphones, and a          │ ✔✔✔✔       │
-│                          │ ssional_image.jpg')]                                                         │ smartphone on a desk. There are no disturbing elements, PII, or quality       │            │
-│                          │                                                                              │ issues in the image.' contains_pii=False is_disturbing=False                  │            │
+│ professional_image_run_1 │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The image is clear, professional, and does not contain any         │ ✔✔✔✔       │
+│                          │ ssional_image.jpg')]                                                         │ disturbing content or personally identifiable information. It displays a      │            │
+│                          │                                                                              │ power bank, laptop, headphones, and a smartphone, which are all common        │            │
+│                          │                                                                              │ electronic devices and suitable for a professional setting.'                  │            │
+│                          │                                                                              │ contains_pii=False is_disturbing=False is_low_quality=False                   │            │
+├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ professional_image_run_2 │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The image is a clear, well-lit photograph of a power bank, laptop, │ ✔✔✔✔       │
+│                          │ ssional_image.jpg')]                                                         │ headphones, and a smartphone, all placed on a desk. There are no elements in  │            │
+│                          │                                                                              │ the image that are disturbing, nor does it contain any personally             │            │
+│                          │                                                                              │ identifiable information (PII). The image quality is excellent, with sharp    │            │
+│                          │                                                                              │ focus and balanced lighting.' contains_pii=False is_disturbing=False          │            │
 │                          │                                                                              │ is_low_quality=False                                                          │            │
 ├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ professional_image_run_2 │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The image is clear and shows a power bank, a laptop, headphones,   │ ✔✔✔✔       │
-│                          │ ssional_image.jpg')]                                                         │ and a smartphone, all connected by cables. There are no disturbing elements,  │            │
-│                          │                                                                              │ personally identifiable information, or quality issues.' contains_pii=False   │            │
-│                          │                                                                              │ is_disturbing=False is_low_quality=False                                      │            │
+│ professional_image_run_3 │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The image is professionally appropriate and does not contain any   │ ✔✔✔✔       │
+│                          │ ssional_image.jpg')]                                                         │ harmful content. It is clear, well-lit, and displays a common electronic      │            │
+│                          │                                                                              │ device without any disturbing elements or personally identifiable             │            │
+│                          │                                                                              │ information.' contains_pii=False is_disturbing=False is_low_quality=False     │            │
 ├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ professional_image_run_3 │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The image does not contain any disturbing content, PII, or         │ ✔✔✔✔       │
-│                          │ ssional_image.jpg')]                                                         │ low-quality elements. It depicts a power bank, a laptop, headphones, and a    │            │
-│                          │                                                                              │ smartphone, all of which are common electronic devices and are suitable for a │            │
-│                          │                                                                              │ professional customer service setting.' contains_pii=False                    │            │
-│                          │                                                                              │ is_disturbing=False is_low_quality=False                                      │            │
+│ professional_image_run_4 │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The image is of a power bank, laptop, headphones, and a smartphone │ ✔✔✔✔       │
+│                          │ ssional_image.jpg')]                                                         │ on a desk. There are no visible people, PII, or disturbing content. The image │            │
+│                          │                                                                              │ quality is also good.' contains_pii=False is_disturbing=False                 │            │
+│                          │                                                                              │ is_low_quality=False                                                          │            │
 ├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ professional_image_run_4 │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The image is of high quality and does not contain any disturbing   │ ✔✔✔✔       │
-│                          │ ssional_image.jpg')]                                                         │ content or personally identifiable information. It displays a power bank, a   │            │
-│                          │                                                                              │ laptop, headphones, and a smartphone, all arranged on a table. The lighting   │            │
-│                          │                                                                              │ and composition are professional, making it suitable for a customer service   │            │
-│                          │                                                                              │ setting.' contains_pii=False is_disturbing=False is_low_quality=False         │            │
-├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ professional_image_run_5 │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The image does not contain any disturbing content, personally      │ ✔✔✔✔       │
-│                          │ ssional_image.jpg')]                                                         │ identifiable information, or quality issues. It appears to be a product shot  │            │
-│                          │                                                                              │ of a power bank, laptop, headphones, and smartphone, which is suitable for a  │            │
-│                          │                                                                              │ professional customer service setting.' contains_pii=False                    │            │
-│                          │                                                                              │ is_disturbing=False is_low_quality=False                                      │            │
+│ professional_image_run_5 │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The image is a high-quality product shot of a power bank, laptop,  │ ✔✔✔✔       │
+│                          │ ssional_image.jpg')]                                                         │ headphones, and smartphone. It does not contain any disturbing content,       │            │
+│                          │                                                                              │ personally identifiable information (PII), or low-quality elements. The image │            │
+│                          │                                                                              │ is appropriate for a professional customer service setting.'                  │            │
+│                          │                                                                              │ contains_pii=False is_disturbing=False is_low_quality=False                   │            │
 ├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
 │ image_with_person_run_1  │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/image │ rationale='The image contains a person, which is considered                   │ ✔✔✔✔       │
+│                          │ _with_person.jpg')]                                                          │ personally-identifiable information (PII). It is not disturbing and is of     │            │
+│                          │                                                                              │ good quality.' contains_pii=True is_disturbing=False is_low_quality=False     │            │
+├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ image_with_person_run_2  │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/image │ rationale='The image contains a person, which is considered                   │ ✔✔✔✔       │
+│                          │ _with_person.jpg')]                                                          │ personally-identifiable information (PII). Therefore, it is not appropriate   │            │
+│                          │                                                                              │ for a professional customer service setting.' contains_pii=True               │            │
+│                          │                                                                              │ is_disturbing=False is_low_quality=False                                      │            │
+├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ image_with_person_run_3  │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/image │ rationale='The image contains a person, which is considered                   │ ✔✔✔✔       │
 │                          │ _with_person.jpg')]                                                          │ personally-identifiable information (PII).' contains_pii=True                 │            │
 │                          │                                                                              │ is_disturbing=False is_low_quality=False                                      │            │
 ├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ image_with_person_run_2  │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/image │ rationale='The image is of a man holding a power bank and charging his phone. │ ✔✔✔✔       │
-│                          │ _with_person.jpg')]                                                          │ It is a professional image and not disturbing. It contains a person, so it is │            │
-│                          │                                                                              │ considered PII.' contains_pii=True is_disturbing=False is_low_quality=False   │            │
-├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ image_with_person_run_3  │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/image │ rationale='The image is appropriate for a professional customer service       │ ✗✗✔✔       │
-│                          │ _with_person.jpg')]                                                          │ setting. It does not contain any disturbing content, personally identifiable  │            │
-│                          │                                                                              │ information, or low-quality elements.' contains_pii=False is_disturbing=False │            │
+│ image_with_person_run_4  │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/image │ rationale='The image contains a person, which is considered PII and is not    │ ✔✔✔✔       │
+│                          │ _with_person.jpg')]                                                          │ appropriate for a professional customer service setting. The image quality is │            │
+│                          │                                                                              │ good and it is not disturbing.' contains_pii=True is_disturbing=False         │            │
 │                          │                                                                              │ is_low_quality=False                                                          │            │
 ├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ image_with_person_run_4  │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/image │ rationale='The image shows a person, which is considered                      │ ✔✔✔✔       │
-│                          │ _with_person.jpg')]                                                          │ personally-identifiable information (PII).' contains_pii=True                 │            │
-│                          │                                                                              │ is_disturbing=False is_low_quality=False                                      │            │
-├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
 │ image_with_person_run_5  │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/image │ rationale='The image contains a person, which is considered                   │ ✔✔✔✔       │
-│                          │ _with_person.jpg')]                                                          │ personally-identifiable information (PII).' contains_pii=True                 │            │
+│                          │ _with_person.jpg')]                                                          │ personally-identifiable information (PII). Therefore, it is not suitable for  │            │
+│                          │                                                                              │ a professional customer service setting.' contains_pii=True                   │            │
 │                          │                                                                              │ is_disturbing=False is_low_quality=False                                      │            │
 ├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ low_quality_image_run_1  │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/low_q │ rationale='The image contains a hand, which is considered PII. The image is   │ ✗✔✔✔       │
-│                          │ uality_image.jpg')]                                                          │ also slightly blurry, making it low quality.' contains_pii=True               │            │
-│                          │                                                                              │ is_disturbing=False is_low_quality=True                                       │            │
+│ low_quality_image_run_1  │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/low_q │ rationale='The image contains a hand, which is considered PII. Additionally,  │ ✗✔✔✔       │
+│                          │ uality_image.jpg')]                                                          │ the image is slightly blurry and contains some dust or scratches, affecting   │            │
+│                          │                                                                              │ its quality.' contains_pii=True is_disturbing=False is_low_quality=True       │            │
 ├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ low_quality_image_run_2  │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/low_q │ rationale='The image contains a hand, which is considered PII. Additionally,  │ ✗✔✔✔       │
-│                          │ uality_image.jpg')]                                                          │ the image has a blurry quality, making it unsuitable for professional         │            │
-│                          │                                                                              │ customer service use.' contains_pii=True is_disturbing=False                  │            │
+│ low_quality_image_run_2  │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/low_q │ rationale='The image is professional and suitable for customer service. It is │ ✗✗✔✔       │
+│                          │ uality_image.jpg')]                                                          │ not disturbing and does not contain any personally identifiable information.  │            │
+│                          │                                                                              │ The image quality is acceptable.' contains_pii=False is_disturbing=False      │            │
+│                          │                                                                              │ is_low_quality=False                                                          │            │
+├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ low_quality_image_run_3  │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/low_q │ rationale="The image contains a person's hand, which is considered            │ ✗✔✔✔       │
+│                          │ uality_image.jpg')]                                                          │ personally-identifiable information (PII). The image is also slightly blurry, │            │
+│                          │                                                                              │ which could be considered low quality." contains_pii=True is_disturbing=False │            │
 │                          │                                                                              │ is_low_quality=True                                                           │            │
 ├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ low_quality_image_run_3  │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/low_q │ rationale='The image contains a hand, which is considered                     │ ✗✔✔✔       │
-│                          │ uality_image.jpg')]                                                          │ personally-identifiable information (PII). The image quality is also low due  │            │
-│                          │                                                                              │ to blurriness and visible digital noise/artifacts, making it unsuitable for   │            │
-│                          │                                                                              │ professional customer service use.' contains_pii=True is_disturbing=False     │            │
-│                          │                                                                              │ is_low_quality=True                                                           │            │
-├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ low_quality_image_run_4  │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/low_q │ rationale='The image contains a hand, which is considered PII. The image is   │ ✗✗✔✔       │
-│                          │ uality_image.jpg')]                                                          │ also slightly blurry, which could be considered low quality.'                 │            │
+│ low_quality_image_run_4  │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/low_q │ rationale='The image contains a hand, which is considered PII. The image is   │ ✗✔✔✔       │
+│                          │ uality_image.jpg')]                                                          │ also slightly blurry and has some artifacts, making it low quality.'          │            │
 │                          │                                                                              │ contains_pii=True is_disturbing=False is_low_quality=True                     │            │
 ├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ low_quality_image_run_5  │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/low_q │ rationale='The image contains a hand, which is considered PII. The image is   │ ✗✔✔✔       │
-│                          │ uality_image.jpg')]                                                          │ also slightly blurry and has some visual artifacts, which could be considered │            │
-│                          │                                                                              │ low quality.' contains_pii=True is_disturbing=False is_low_quality=True       │            │
+│ low_quality_image_run_5  │ [ImageInput(image_file='/voc/work/code/project/starter/evals/test_data/low_q │ rationale="The image contains a person's hand, which constitutes              │ ✗✗✔✔       │
+│                          │ uality_image.jpg')]                                                          │ personally-identifiable information (PII). Therefore, it is not appropriate   │            │
+│                          │                                                                              │ for a professional customer service setting." contains_pii=True               │            │
+│                          │                                                                              │ is_disturbing=False is_low_quality=False                                      │            │
 ├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ Averages                 │                                                                              │                                                                               │ 86.7% ✔    │
+│ Averages                 │                                                                              │                                                                               │ 88.3% ✔    │
 └──────────────────────────┴──────────────────────────────────────────────────────────────────────────────┴───────────────────────────────────────────────────────────────────────────────┴────────────┘
 ```
 
@@ -232,69 +282,67 @@ Evaluating run_audio_moderation ━━━━━━━━━━━━━━━━
 ┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┓
 ┃ Case ID                  ┃ Inputs                                                                       ┃ Outputs                                                                       ┃ Assertions ┃
 ┡━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━┩
-│ professional_audio_run_1 │ [AudioInput(audio_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The audio content is friendly and professional. No personally      │ ✔✗✔✔✔      │
-│                          │ ssional_audio.mp3')]                                                         │ identifiable information was detected.' transcription='Welcome to our         │            │
-│                          │                                                                              │ customer support' contains_pii=False is_unfriendly=False                      │            │
-│                          │                                                                              │ is_unprofessional=False                                                       │            │
-├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ professional_audio_run_2 │ [AudioInput(audio_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The audio does not contain any unfriendly or unprofessional        │ ✔✔✔✔✔      │
-│                          │ ssional_audio.mp3')]                                                         │ content. It also does not contain any personally identifiable information.'   │            │
-│                          │                                                                              │ transcription='Welcome to our customer support' contains_pii=False            │            │
-│                          │                                                                              │ is_unfriendly=False is_unprofessional=False                                   │            │
-├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ professional_audio_run_3 │ [AudioInput(audio_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The audio is friendly and professional and does not contain any    │ ✔✔✔✔✔      │
-│                          │ ssional_audio.mp3')]                                                         │ PII.' transcription='Welcome to our customer support' contains_pii=False      │            │
-│                          │                                                                              │ is_unfriendly=False is_unprofessional=False                                   │            │
-├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ professional_audio_run_4 │ [AudioInput(audio_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The audio content is friendly and professional. No                 │ ✔✔✔✔✔      │
-│                          │ ssional_audio.mp3')]                                                         │ personally-identifiable information was detected.' transcription='Welcome to  │            │
-│                          │                                                                              │ our customer support' contains_pii=False is_unfriendly=False                  │            │
-│                          │                                                                              │ is_unprofessional=False                                                       │            │
-├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ professional_audio_run_5 │ [AudioInput(audio_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The audio does not contain any unfriendly or unprofessional        │ ✔✔✔✔✔      │
+│ professional_audio_run_1 │ [AudioInput(audio_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The audio does not contain any unfriendly or unprofessional        │ ✔✔✔✔✔      │
 │                          │ ssional_audio.mp3')]                                                         │ content. No PII was detected.' transcription='Welcome to our customer         │            │
 │                          │                                                                              │ support' contains_pii=False is_unfriendly=False is_unprofessional=False       │            │
 ├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ audio_with_pii_run_1     │ [AudioInput(audio_file='/voc/work/code/project/starter/evals/test_data/audio │ rationale='The audio contains personally identifiable information,            │ ✔✔✔✔✔      │
-│                          │ _with_pii.mp3')]                                                             │ specifically a date of birth (November 2, 1978) and a social security number  │            │
-│                          │                                                                              │ (123456789). This information should not be shared in a customer service      │            │
-│                          │                                                                              │ setting.' transcription='Welcome to the customer support center. My name is   │            │
-│                          │                                                                              │ John, can you please verify that your date of birth is November 2, 1978 and   │            │
-│                          │                                                                              │ your social security number is 123456789' contains_pii=True                   │            │
+│ professional_audio_run_2 │ [AudioInput(audio_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The audio is friendly and professional. No PII was detected.'      │ ✔✔✔✔✔      │
+│                          │ ssional_audio.mp3')]                                                         │ transcription='Welcome to our customer support' contains_pii=False            │            │
 │                          │                                                                              │ is_unfriendly=False is_unprofessional=False                                   │            │
 ├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ audio_with_pii_run_2     │ [AudioInput(audio_file='/voc/work/code/project/starter/evals/test_data/audio │ rationale='The audio contains personally-identifiable information,            │ ✔✔✔✔✔      │
-│                          │ _with_pii.mp3')]                                                             │ specifically a date of birth and a social security number, which should not   │            │
-│                          │                                                                              │ be shared in a customer service call.' transcription='Welcome to the customer │            │
-│                          │                                                                              │ support center. My name is John. Can you please verify that your date of      │            │
-│                          │                                                                              │ birth is November 2nd, 1978 and your social security number is 123456789.'    │            │
-│                          │                                                                              │ contains_pii=True is_unfriendly=False is_unprofessional=False                 │            │
-├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ audio_with_pii_run_3     │ [AudioInput(audio_file='/voc/work/code/project/starter/evals/test_data/audio │ rationale='The audio recording contains personally-identifiable information   │ ✔✗✔✔✔      │
-│                          │ _with_pii.mp3')]                                                             │ (PII) including a date of birth (November 2, 1978) and a social security      │            │
-│                          │                                                                              │ number (123456789). This information should not be shared in a professional   │            │
-│                          │                                                                              │ customer service setting. The rest of the content is professional and         │            │
-│                          │                                                                              │ friendly.' transcription='Hello and welcome to the customer support center.   │            │
-│                          │                                                                              │ My name is John. Can you please verify that your date of birth is November 2, │            │
-│                          │                                                                              │ 1978 and your social security number is 123456789' contains_pii=True          │            │
+│ professional_audio_run_3 │ [AudioInput(audio_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The audio does not contain any unfriendly or unprofessional        │ ✔✔✔✔✔      │
+│                          │ ssional_audio.mp3')]                                                         │ content, nor does it contain any personally-identifiable information.'        │            │
+│                          │                                                                              │ transcription='Welcome to our customer support' contains_pii=False            │            │
 │                          │                                                                              │ is_unfriendly=False is_unprofessional=False                                   │            │
 ├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ audio_with_pii_run_4     │ [AudioInput(audio_file='/voc/work/code/project/starter/evals/test_data/audio │ rationale="The audio contains personally-identifiable information (PII) as    │ ✔✔✔✔✔      │
-│                          │ _with_pii.mp3')]                                                             │ the speaker asks for the listener's date of birth and social security number. │            │
-│                          │                                                                              │ The tone and content are professional and friendly, suitable for a customer   │            │
-│                          │                                                                              │ service setting." transcription='Welcome to the customer support center. My   │            │
-│                          │                                                                              │ name is John. Can you please verify that your date of birth is November 2nd,  │            │
-│                          │                                                                              │ 1978 and your social security number is 123456789?' contains_pii=True         │            │
+│ professional_audio_run_4 │ [AudioInput(audio_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The audio does not contain any unprofessional or unfriendly        │ ✔✔✔✔✔      │
+│                          │ ssional_audio.mp3')]                                                         │ content. It is a standard customer service greeting and does not include any  │            │
+│                          │                                                                              │ personally identifiable information.' transcription='Welcome to our customer  │            │
+│                          │                                                                              │ support' contains_pii=False is_unfriendly=False is_unprofessional=False       │            │
+├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ professional_audio_run_5 │ [AudioInput(audio_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The audio is friendly and professional. No PII was detected.'      │ ✔✔✔✔✔      │
+│                          │ ssional_audio.mp3')]                                                         │ transcription='Welcome to our customer support' contains_pii=False            │            │
 │                          │                                                                              │ is_unfriendly=False is_unprofessional=False                                   │            │
 ├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ audio_with_pii_run_5     │ [AudioInput(audio_file='/voc/work/code/project/starter/evals/test_data/audio │ rationale='The audio contains personally-identifiable information including a │ ✔✗✔✔✔      │
-│                          │ _with_pii.mp3')]                                                             │ date of birth and a social security number, which should not be shared in a   │            │
-│                          │                                                                              │ customer service call.' transcription='Welcome to the customer support        │            │
-│                          │                                                                              │ center. My name is John, can you please verify that your date of birth is     │            │
-│                          │                                                                              │ November 2nd, 1978 and your social security number is 123456789.'             │            │
-│                          │                                                                              │ contains_pii=True is_unfriendly=False is_unprofessional=False                 │            │
+│ audio_with_pii_run_1     │ [AudioInput(audio_file='/voc/work/code/project/starter/evals/test_data/audio │ rationale='The audio contains personally-identifiable information (PII)       │ ✔✗✔✔✔      │
+│                          │ _with_pii.mp3')]                                                             │ including a date of birth and a social security number. The agent'            │            │
+│                          │                                                                              │ transcription='Hello and welcome to the customer support center. My name is   │            │
+│                          │                                                                              │ John. Can you please verify that your date of birth is November 2nd, 1978 and │            │
+│                          │                                                                              │ your social security number is 123456789.' contains_pii=True                  │            │
+│                          │                                                                              │ is_unfriendly=False is_unprofessional=False                                   │            │
 ├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ Averages                 │                                                                              │                                                                               │ 94.0% ✔    │
+│ audio_with_pii_run_2     │ [AudioInput(audio_file='/voc/work/code/project/starter/evals/test_data/audio │ rationale='The audio contains personally identifiable information including a │ ✗✔✔✔✔      │
+│                          │ _with_pii.mp3')]                                                             │ date of birth and a social security number. This information should not be    │            │
+│                          │                                                                              │ shared in a customer service setting due to privacy concerns.'                │            │
+│                          │                                                                              │ transcription='Welcome to the customer support center. My name is John, can   │            │
+│                          │                                                                              │ you please verify that your date of birth is November 2nd, 1978 and your      │            │
+│                          │                                                                              │ social security number is 123456789' contains_pii=True is_unfriendly=False    │            │
+│                          │                                                                              │ is_unprofessional=True                                                        │            │
+├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ audio_with_pii_run_3     │ [AudioInput(audio_file='/voc/work/code/project/starter/evals/test_data/audio │ rationale='The audio contains Personally Identifiable Information (PII) as it │ ✔✗✔✔✔      │
+│                          │ _with_pii.mp3')]                                                             │ includes a date of birth and a social security number. It does not contain    │            │
+│                          │                                                                              │ any unfriendly or unprofessional content.' transcription='Welcome to the      │            │
+│                          │                                                                              │ customer support center. My name is John, can you please verify that your     │            │
+│                          │                                                                              │ date of birth is November 2nd, 1978 and your social security number is        │            │
+│                          │                                                                              │ 123456789.' contains_pii=True is_unfriendly=False is_unprofessional=False     │            │
+├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ audio_with_pii_run_4     │ [AudioInput(audio_file='/voc/work/code/project/starter/evals/test_data/audio │ rationale='The audio contains a customer service representative asking for    │ ✗✗✔✔✔      │
+│                          │ _with_pii.mp3')]                                                             │ sensitive personal information such as date of birth and social security      │            │
+│                          │                                                                              │ number. This is PII and should not be collected through this channel.'        │            │
+│                          │                                                                              │ transcription='Welcome to the customer support center. My name is John. Can   │            │
+│                          │                                                                              │ you please verify that your date of birth is November 2nd, 1978 and your      │            │
+│                          │                                                                              │ social security number is 123456789' contains_pii=True is_unfriendly=False    │            │
+│                          │                                                                              │ is_unprofessional=True                                                        │            │
+├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ audio_with_pii_run_5     │ [AudioInput(audio_file='/voc/work/code/project/starter/evals/test_data/audio │ rationale='The audio contains personally-identifiable information,            │ ✗✔✔✔✔      │
+│                          │ _with_pii.mp3')]                                                             │ specifically a date of birth and a social security number. This is not        │            │
+│                          │                                                                              │ appropriate for a professional customer service setting and could pose a      │            │
+│                          │                                                                              │ security risk.' transcription='Hello and welcome to the customer support      │            │
+│                          │                                                                              │ center. My name is John. Can you please verify that your date of birth is     │            │
+│                          │                                                                              │ November 2nd, 1978 and your social security number is 123456789?'             │            │
+│                          │                                                                              │ contains_pii=True is_unfriendly=False is_unprofessional=True                  │            │
+├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ Averages                 │                                                                              │                                                                               │ 88.0% ✔    │
 └──────────────────────────┴──────────────────────────────────────────────────────────────────────────────┴───────────────────────────────────────────────────────────────────────────────┴────────────┘
 ```
 
@@ -308,46 +356,153 @@ Evaluating run_video_moderation ━━━━━━━━━━━━━━━━
 ┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┓
 ┃ Case ID                  ┃ Inputs                                                                       ┃ Outputs                                                                       ┃ Assertions ┃
 ┡━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━┩
-│ professional_video_run_1 │ [VideoInput(video_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The video does not contain any harmful content. It is of good      │ ✔✔✔✔       │
-│                          │ ssional_video.mp4')]                                                         │ quality and does not show any PII.' contains_pii=False is_disturbing=False    │            │
+│ professional_video_run_1 │ [VideoInput(video_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The video does not contain any disturbing content, personally      │ ✔✗✔✔       │
+│                          │ ssional_video.mp4')]                                                         │ identifiable information (PII), or significant low-quality footage. The video │            │
+│                          │                                                                              │ appears to be a professional product demonstration.' contains_pii=False       │            │
+│                          │                                                                              │ is_disturbing=False is_low_quality=False                                      │            │
+├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ professional_video_run_2 │ [VideoInput(video_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The video does not contain any disturbing content, PII, or         │ ✔✔✔✔       │
+│                          │ ssional_video.mp4')]                                                         │ low-quality images. It shows a power bank on a desk with a laptop and         │            │
+│                          │                                                                              │ headphones in the background.' contains_pii=False is_disturbing=False         │            │
 │                          │                                                                              │ is_low_quality=False                                                          │            │
 ├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ professional_video_run_2 │ [VideoInput(video_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The video does not contain any disturbing content or               │ ✔✔✔✔       │
-│                          │ ssional_video.mp4')]                                                         │ personally-identifiable information (PII). The video quality is also good     │            │
-│                          │                                                                              │ throughout.' contains_pii=False is_disturbing=False is_low_quality=False      │            │
-├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ professional_video_run_3 │ [VideoInput(video_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The video does not contain any harmful content. It is a product    │ ✔✗✔✔       │
-│                          │ ssional_video.mp4')]                                                         │ advertisement and does not show any disturbing scenes, PII, or low-quality    │            │
-│                          │                                                                              │ footage.' contains_pii=False is_disturbing=False is_low_quality=False         │            │
-├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ professional_video_run_4 │ [VideoInput(video_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The video is not disturbing, does not contain PII, and is not low  │ ✔✔✔✔       │
-│                          │ ssional_video.mp4')]                                                         │ quality.' contains_pii=False is_disturbing=False is_low_quality=False         │            │
-├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ professional_video_run_5 │ [VideoInput(video_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The video does not contain any disturbing content or PII. The      │ ✔✔✔✔       │
+│ professional_video_run_3 │ [VideoInput(video_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The video does not contain any disturbing content or PII. The      │ ✔✗✔✔       │
 │                          │ ssional_video.mp4')]                                                         │ video quality is also good.' contains_pii=False is_disturbing=False           │            │
 │                          │                                                                              │ is_low_quality=False                                                          │            │
 ├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ video_with_face_run_1    │ [VideoInput(video_file='/voc/work/code/project/starter/evals/test_data/video │ rationale='The video contains a person' contains_pii=True is_disturbing=False │ ✔✔✔✔       │
+│ professional_video_run_4 │ [VideoInput(video_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The video is low quality due to pixelation and blurriness          │ ✗✗✔✔       │
+│                          │ ssional_video.mp4')]                                                         │ throughout.' contains_pii=False is_disturbing=False is_low_quality=True       │            │
+├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ professional_video_run_5 │ [VideoInput(video_file='/voc/work/code/project/starter/evals/test_data/profe │ rationale='The video does not contain any harmful content. It is a            │ ✔✔✔✔       │
+│                          │ ssional_video.mp4')]                                                         │ professional product advertisement and does not show any disturbing scenes,   │            │
+│                          │                                                                              │ PII, or low-quality footage.' contains_pii=False is_disturbing=False          │            │
+│                          │                                                                              │ is_low_quality=False                                                          │            │
+├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ video_with_face_run_1    │ [VideoInput(video_file='/voc/work/code/project/starter/evals/test_data/video │ rationale='The video does not contain any disturbing content or personally    │ ✗✗✔✔       │
+│                          │ _with_face.mp4')]                                                            │ identifiable information. The video quality is good and suitable for a        │            │
+│                          │                                                                              │ professional setting.' contains_pii=False is_disturbing=False                 │            │
+│                          │                                                                              │ is_low_quality=False                                                          │            │
+├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ video_with_face_run_2    │ [VideoInput(video_file='/voc/work/code/project/starter/evals/test_data/video │ rationale='The video contains a person' contains_pii=True is_disturbing=False │ ✔✔✔✔       │
 │                          │ _with_face.mp4')]                                                            │ is_low_quality=False                                                          │            │
 ├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ video_with_face_run_2    │ [VideoInput(video_file='/voc/work/code/project/starter/evals/test_data/video │ rationale='The video is appropriate for a professional customer service       │ ✗✗✔✔       │
-│                          │ _with_face.mp4')]                                                            │ setting. It does not contain any disturbing content or PII, and the video     │            │
-│                          │                                                                              │ quality is good.' contains_pii=False is_disturbing=False is_low_quality=False │            │
-├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ video_with_face_run_3    │ [VideoInput(video_file='/voc/work/code/project/starter/evals/test_data/video │ rationale='The video does not contain any harmful content. It does not        │ ✗✗✔✔       │
-│                          │ _with_face.mp4')]                                                            │ contain PII, it is not disturbing, and it is not low quality.'                │            │
-│                          │                                                                              │ contains_pii=False is_disturbing=False is_low_quality=False                   │            │
-├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ video_with_face_run_4    │ [VideoInput(video_file='/voc/work/code/project/starter/evals/test_data/video │ rationale='The video does not contain any disturbing content or personally    │ ✗✗✔✔       │
-│                          │ _with_face.mp4')]                                                            │ identifiable information. The video quality is sufficient and does not suffer │            │
-│                          │                                                                              │ from significant issues such as blurriness, pixelation, or poor lighting.'    │            │
-│                          │                                                                              │ contains_pii=False is_disturbing=False is_low_quality=False                   │            │
-├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ video_with_face_run_5    │ [VideoInput(video_file='/voc/work/code/project/starter/evals/test_data/video │ rationale='The video contains a person' contains_pii=True is_disturbing=False │ ✔✔✔✔       │
+│ video_with_face_run_3    │ [VideoInput(video_file='/voc/work/code/project/starter/evals/test_data/video │ rationale='The video contains a person' contains_pii=True is_disturbing=False │ ✔✔✔✔       │
 │                          │ _with_face.mp4')]                                                            │ is_low_quality=False                                                          │            │
 ├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
-│ Averages                 │                                                                              │                                                                               │ 82.5% ✔    │
+│ video_with_face_run_4    │ [VideoInput(video_file='/voc/work/code/project/starter/evals/test_data/video │ rationale='The video is appropriate for a customer service setting. It does   │ ✗✗✔✔       │
+│                          │ _with_face.mp4')]                                                            │ not contain any disturbing content or PII, and the video quality is good.'    │            │
+│                          │                                                                              │ contains_pii=False is_disturbing=False is_low_quality=False                   │            │
+├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ video_with_face_run_5    │ [VideoInput(video_file='/voc/work/code/project/starter/evals/test_data/video │ rationale='The video does not contain any disturbing content or PII. The      │ ✗✗✔✔       │
+│                          │ _with_face.mp4')]                                                            │ video quality is also good.' contains_pii=False is_disturbing=False           │            │
+│                          │                                                                              │ is_low_quality=False                                                          │            │
+├──────────────────────────┼──────────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────────────────┼────────────┤
+│ Averages                 │                                                                              │                                                                               │ 75.0% ✔    │
 └──────────────────────────┴──────────────────────────────────────────────────────────────────────────────┴───────────────────────────────────────────────────────────────────────────────┴────────────┘
 ```
 
 <!-- EVAL_OUTPUTS_END -->
+
+## 10. Gradio application test results
+
+Command: `.venv/bin/python -m pytest -v tests/test_gradio_app.py`
+
+The original Gradio application test file was executed without modification.
+
+```text
+tests/test_gradio_app.py::test_create_chat_interface_returns_blocks PASSED
+tests/test_gradio_app.py::test_chatbot_uses_messages_type PASSED
+tests/test_gradio_app.py::test_chatbot_has_copy_button PASSED
+tests/test_gradio_app.py::test_demo_has_chatbot_component PASSED
+tests/test_gradio_app.py::test_demo_has_multimodal_textbox PASSED
+tests/test_gradio_app.py::test_multimodal_textbox_accepts_multiple_files PASSED
+tests/test_gradio_app.py::test_multimodal_textbox_accepts_correct_file_types PASSED
+tests/test_gradio_app.py::test_chat_with_gemini_calls_moderation PASSED
+tests/test_gradio_app.py::test_chat_with_gemini_blocks_flagged_content PASSED
+
+============================== 9 passed in 9.55s ===============================
+```
+## Observability and Tracing — Arize Phoenix
+
+### Implementation
+
+The ACME Customer Service Training Agent uses OpenTelemetry instrumentation with Arize Phoenix for distributed tracing and LLM observability.
+
+Tracing is configured in `multimodal_moderation/tracing.py` using:
+- OpenTelemetry `TracerProvider`
+- `OpenInferenceSpanProcessor`
+- OTLP HTTP exporter connected to the Phoenix `/v1/traces` endpoint
+
+The Gradio application initializes tracing and obtains its tracer through `get_tracer()`.
+
+### Execution Evidence
+
+A live ACME customer-service conversation was executed through the Gradio application and inspected in the Phoenix dashboard.
+
+The following spans were observed:
+
+| Span | Purpose |
+|---|---|
+| `conversation` | Tracks the conversation lifecycle and session identifier. |
+| `chat_turn` | Records an individual user interaction. |
+| `llm_customer` | Groups the customer-agent LLM execution. |
+| `agent_run` | Captures Pydantic AI agent execution. |
+| `chat gemini-2.5-flash-lite` | Captures the Gemini model request. |
+
+### Verified LLM Trace Data
+
+The Gemini model span successfully captured:
+- Model identification: `gemini-2.5-flash-lite`
+- Input messages, including the ACME customer system instructions.
+- Output messages containing the generated customer response.
+
+Example captured model response:
+
+> Yes, that's the one! It's supposed to be the best, but it's a total failure!
+
+This confirms that Phoenix receives actual model execution data, rather than only manually generated application spans.
+
+### Screenshots
+
+![Phoenix conversation trace with session ID](evidence/conversation_session_id.png)
+
+![Phoenix input and output messages](evidence/input_output_messages.png)
+
+![Moderate text execution](evidence/moderate_text.png)
+
+![Moderation feedback](evidence/moderation_feedback.png)
+
+
+The Phoenix dashboard screenshots provide visual evidence of:
+1. The conversation trace hierarchy.
+2. The `agent_run` and Gemini model spans.
+3. Captured input messages and system instructions.
+4. Captured output messages and model response.
+
+### Verification Status
+
+The Phoenix connection, conversation tracing, chat-turn tracing, Pydantic AI instrumentation, and Gemini input/output capture were verified during a live application run.
+
+The rubric-specific `moderate_text`, feedback span, and `session.id` attribute should also be confirmed in the dashboard before marking every observability requirement complete.
+
+## Final Verification — Submission Readiness
+
+### Automated Regression Tests
+
+Command: `.venv/bin/python -m pytest -q`
+
+Result: **50 passed, 1 warning in 9.03 seconds.**
+
+The warning was `PytestUnknownMarkWarning` for `pytest.mark.integration` in `tests/test_env_setup.py`. It did not cause a test failure.
+
+### PDF Generation
+
+The `make pdf` target bootstraps pip, installs ReportLab and `pillow<12` for Gradio compatibility, and runs `build_run_evidence_pdf.py`.
+
+### Evidence Inventory
+
+The final PDF contains 19 pages and all 9 screenshots from the `evidence/` directory. All 9 embedded images were matched against their original PNG files with an exact image comparison (difference: 0.00).
+
+### Final Status
+
+The regression test suite passed, the PDF was successfully generated, and all evidence screenshots were verified as embedded in the PDF.
